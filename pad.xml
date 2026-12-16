@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<XML_DIZ_INFO>
+    <MASTER_PAD_VERSION_INFO>
+        <MASTER_PAD_VERSION>4.0</MASTER_PAD_VERSION>
+        <MASTER_PAD_EDITOR>RUHI Applications</MASTER_PAD_EDITOR>
+        <MASTER_PAD_INFO>Portable Application Description by RUHI Applications</MASTER_PAD_INFO>
+    </MASTER_PAD_VERSION_INFO>
+    <Company_Info>
+        <Company_Name>RUHI Applications</Company_Name>
+        <Address_1>Kolkata</Address_1>
+        <City_Town>Kolkata</City_Town>
+        <State_Province>West Bengal</State_Province>
+        <Zip_Postal_Code>700001</Zip_Postal_Code>
+        <Country>India</Country>
+        <Company_WebSite_URL>https://github.com/ruhidev321/ruplayer</Company_WebSite_URL>
+        <Contact_Info>
+            <Author_First_Name>RUHI</Author_First_Name>
+            <Author_Last_Name>Applications</Author_Last_Name>
+            <Author_Email>rijustore@outlook.com</Author_Email>
+            <Contact_First_Name>RUHI</Contact_First_Name>
+            <Contact_Last_Name>Applications</Contact_Last_Name>
+            <Contact_Email>rijustore@outlook.com</Contact_Email>
+        </Contact_Info>
+    </Company_Info>
+    <Program_Info>
+        <Program_Name>RU Player</Program_Name>
+        <Program_Version>1.1.0</Program_Version>
+        <Program_Release_Month>11</Program_Release_Month>
+        <Program_Release_Day>18</Program_Release_Day>
+        <Program_Release_Year>2026</Program_Release_Year>
+        <Program_Cost_Dollars>0</Program_Cost_Dollars>
+        <Program_Cost_Other_Code>USD</Program_Cost_Other_Code>
+        <Program_Type>Freeware</Program_Type>
+        <Program_Release_Status>Major Update</Program_Release_Status>
+        <Program_Install_Support>Install and Uninstall</Program_Install_Support>
+        <Program_OS_Support>Win10 x64, Win11 x64, Windows 10, Windows 11</Program_OS_Support>
+        <Program_Language>English</Program_Language>
+        <Program_Change_Info>Hardware-accelerated 4K/8K playback, 200% Super Boost Audio, Picture-in-Picture Mini Player, Smart Resume, and intelligent subtitle character encoding.</Program_Change_Info>
+        <Program_Specific_Category>Multimedia / Video Players</Program_Specific_Category>
+        <Program_Categories>Multimedia::Video, Audio::Players, Video::Players</Program_Categories>
+        <File_Info>
+            <File_Size_Bytes>134221393</File_Size_Bytes>
+            <File_Size_K>131075</File_Size_K>
+            <File_Size_MB>128</File_Size_MB>
+        </File_Info>
+        <Expire_Info>
+            <Has_Expire_Info>N</Has_Expire_Info>
+        </Expire_Info>
+    </Program_Info>
+    <Program_Descriptions>
+        <English>
+            <Keywords>media player, video player, 4k player, mkv player, mp4 player, mp3 player, super boost, picture in picture, fluent design, pip</Keywords>
+            <Char_Desc_45>Fast 4K media player with 200% audio boost.</Char_Desc_45>
+            <Char_Desc_80>High-performance 4K &amp; 8K media player with 200% Super Boost and Picture-in-Picture.</Char_Desc_80>
+            <Char_Desc_250>RU Player is a sleek, hardware-accelerated media player for Windows 10 and 11. Plays all formats smoothly (MP4, MKV, FLV, MP3, FLAC) with 200% audio boost, Picture-in-Picture, real-time video filters, and zero data tracking.</Char_Desc_250>
+            <Char_Desc_450>RU Player is a premium, hardware-accelerated media player engineered specifically for Windows 10 and 11. Built with modern Fluent Design aesthetics, it delivers stutter-free 60fps 4K and 8K playback, 200% Super Boost audio amplification, Picture-in-Picture mini player, intuitive gesture controls, and intelligent subtitle encoding fix. 100% offline, standalone, and privacy-first.</Char_Desc_450>
+            <Char_Desc_2000>Experience next-generation media playback with RU Player, a sleek, modern, and hardware-accelerated media player engineered specifically for Windows 10 and Windows 11. Built with premium Fluent Design aesthetics, RU Player offers a lightweight yet powerful solution for all your video and audio needs.
+
+Whether you are watching high-definition 4K HDR movies or listening to lossless Hi-Fi music albums, RU Player delivers crisp performance, ultra-low resource usage, and a stunning dark mode interface.
+
+KEY HIGHLIGHTS:
+• 100% Standalone &amp; Self-Contained: Pre-packaged with native decoding engines. No external codecs, plugins, or runtime installations needed.
+• 200% Super Boost Audio: Amplify whisper-quiet dialogues and soundtracks up to 200% volume with hardware-level clarity and zero crackle.
+• Picture-in-Picture (PiP): Multitask freely with a resizable, floating mini-player featuring one-click restore.
+• GPU Hardware Acceleration: Native DirectX and D3D11 decoding prevents dropped frames and conserves battery.
+• Intelligent Subtitle Engine: Automatic character set detection (UTF-8, UTF-16, ANSI) guarantees zero broken characters, with microsecond audio-subtitle delay synchronization.
+• Universal Format Support: Plays MP4, MKV, AVI, MOV, FLV, WebM, WMV, TS, 3GP, M3U8, MP3, WAV, M4A, FLAC, AAC, WMA, and OGG seamlessly.
+• 100% Privacy-First: Completely offline local playback with zero telemetry tracking and zero ads.</Char_Desc_2000>
+        </English>
+    </Program_Descriptions>
+    <Web_Info>
+        <Application_URLs>
+            <Application_Info_URL>https://github.com/ruhidev321/ruplayer</Application_Info_URL>
+            <Application_Order_URL>https://github.com/ruhidev321/ruplayer</Application_Order_URL>
+            <Application_Screenshot_URL>https://raw.githubusercontent.com/ruhidev321/ruplayer/main/landing-page/assets/ruplayer_mockup.png</Application_Screenshot_URL>
+            <Application_Icon_URL>https://raw.githubusercontent.com/ruhidev321/ruplayer/main/landing-page/assets/app_icon.png</Application_Icon_URL>
+            <Application_XML_File_URL>https://raw.githubusercontent.com/ruhidev321/ruplayer/main/website/pad.xml</Application_XML_File_URL>
+        </Application_URLs>
+    </Web_Info>
+</XML_DIZ_INFO>

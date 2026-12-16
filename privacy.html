@@ -4,90 +4,50 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy - RU Player</title>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Stylesheet -->
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/app_icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <!-- Navbar -->
+<body style="background: #09090D;">
     <header class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <a href="index.html" style="display: flex; align-items: center;">
-                    <img src="assets/app_icon.png" alt="RU Player Logo" class="logo-img">
-                    <span class="logo-text">RU <span class="accent-text">Player</span></span>
-                </a>
-            </div>
-            <nav class="nav-links">
-                <a href="index.html">Back to Home</a>
-                <a href="../RU Player Setup.exe" class="btn btn-secondary" download>Download Now</a>
-            </nav>
+        <div class="container nav-wrap">
+            <a href="index.html" class="brand">
+                <img src="assets/app_icon.png" alt="RU Player Logo" class="brand-icon">
+                <span class="brand-name">RU Player</span>
+            </a>
+            <a href="index.html" class="btn btn-secondary" style="padding: 8px 16px; font-size: 13px;">← Back to Home</a>
         </div>
     </header>
 
-    <!-- Document Section -->
-    <main class="doc-page">
-        <div class="doc-container">
-            <div class="doc-card">
-                <h1 class="doc-title">Privacy Policy</h1>
-                <p class="doc-subtitle">Last updated: June 18, 2026</p>
-                
-                <div class="doc-content">
-                    <p>At RU Player, we prioritize your privacy. This Privacy Policy describes how the application handles data when you use the software on your desktop computer (Windows) and mobile device (Android).</p>
-                    
-                    <h3>1. Local Playback &amp; Zero Data Collection</h3>
-                    <p>RU Player operates completely on your local machine. We do not track, collect, or store any personal information, media playback history, file names, volume parameters, or visual filters. All playback details, playlists, and settings are saved locally on your device (in your local registry/AppData folders on Windows, or secure local storage on Android) and are never uploaded to our servers.</p>
-                    
-                    <h3>2. Platform System Permissions</h3>
-                    <p>The application requests system-level integrations which are handled strictly locally:
-                        <ul>
-                            <li><strong>Windows App</strong>: Accesses the registry to set default file type associations (so that double-clicking video/audio files opens them in RU Player) and writes desktop/Start Menu shortcut files.</li>
-                            <li><strong>Android App</strong>: Requests storage read permissions (<code>READ_MEDIA_VIDEO</code>, <code>READ_MEDIA_AUDIO</code>, or <code>READ_EXTERNAL_STORAGE</code>) to scan local media files and present them in the media gallery. If permissions are denied, it uses the System Document Picker to let you choose files manually. No local files or media identifiers are transmitted.</li>
-                        </ul>
-                    </p>
+    <main class="container" style="max-width: 800px; padding: 60px 24px;">
+        <h1 style="font-size: 36px; margin-bottom: 8px;">Privacy Policy</h1>
+        <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 32px;">Last updated: November 2026</p>
 
-                    <h3>3. Network Connectivity</h3>
-                    <ul>
-                        <li><strong>Windows Update Checker</strong>: On startup, the Windows app queries a secure API endpoint (npoint.io) to check for updates. No personal identifiers or device telemetry details are sent during this request. If an update is selected, the player downloads the setup installer from a direct URL (e.g. GitHub Releases).</li>
-                        <li><strong>Android App</strong>: The Android application runs 100% offline and does not contain any background trackers, analytics, or ads.</li>
-                    </ul>
+        <div class="card" style="line-height: 1.8;">
+            <h3 style="margin-bottom: 12px; color: #A5B4FC;">1. Overview &amp; Philosophy</h3>
+            <p style="margin-bottom: 20px;">RU Player ("we", "our", or "the app") is developed by RUHI Applications. We strongly believe that your personal media consumption is strictly private. RU Player is designed as an offline-first, local media player for Windows and Android.</p>
 
-                    <h3>4. Third-Party Engines</h3>
-                    <p>We utilize industry-standard, secure media pipelines:
-                        <ul>
-                            <li><strong>Windows App</strong> uses the <strong>LibVLCSharp</strong> engine.</li>
-                            <li><strong>Android App</strong> uses Google's modern <strong>Android Media3 ExoPlayer</strong> engine.</li>
-                        </ul>
-                        Both engines run entirely offline on your device to parse and play local media files without telemetry or analytics tracking.
-                    </p>
+            <h3 style="margin-bottom: 12px; color: #A5B4FC;">2. Zero Data Collection</h3>
+            <p style="margin-bottom: 20px;">RU Player does NOT collect, store, track, monitor, or transmit any personal information, media files, playback histories, device identifiers, or biometric data to any external server or third party.</p>
 
-                    <h3>5. Children's Privacy</h3>
-                    <p>Because our software does not collect, store, or transmit any data of any kind, it is fully compliant with children's privacy regulations. We do not gather or target information from children under the age of 13.</p>
+            <h3 style="margin-bottom: 12px; color: #A5B4FC;">3. Device Permissions</h3>
+            <p style="margin-bottom: 20px;">
+                • <strong>Storage / Media Files:</strong> Used strictly to index and display local audio and video files on your device for playback.<br>
+                • <strong>Internet Access:</strong> Used exclusively when the user manually inputs a direct network stream URL (HTTP, HTTPS, RTSP, M3U8) to stream user-requested media.
+            </p>
 
-                    <h3>6. Contact Us</h3>
-                    <p>If you have any questions or concerns regarding this Privacy Policy, please feel free to reach out to us at <a href="mailto:srzapps@gmail.com" style="color: var(--accent);">srzapps@gmail.com</a> or <a href="mailto:Support@myruhi.in" style="color: var(--accent);">Support@myruhi.in</a>.</p>
-                </div>
-            </div>
+            <h3 style="margin-bottom: 12px; color: #A5B4FC;">4. Third-Party Services &amp; Advertising</h3>
+            <p style="margin-bottom: 20px;">RU Player is 100% ad-free and contains no third-party tracking SDKs, analytics libraries, or advertising networks.</p>
+
+            <h3 style="margin-bottom: 12px; color: #A5B4FC;">5. Contact</h3>
+            <p>If you have any questions regarding this Privacy Policy, please contact us at our developer portal or via our GitHub repository.</p>
         </div>
     </main>
 
-    <!-- Footer -->
-    <footer class="footer">
+    <footer class="footer-bottom" style="margin-top: 40px;">
         <div class="container">
-            <div class="footer-wrap">
-                <div class="footer-brand">
-                    <img src="assets/app_icon.png" alt="RU Player Logo" class="footer-logo">
-                    <span>RU Player</span>
-                </div>
-                <div class="footer-links" style="display: flex; gap: 15px;">
-                    <a href="terms.html" style="font-size: 0.85rem; color: var(--text-muted);">Terms &amp; Conditions</a>
-                    <a href="privacy.html" style="font-size: 0.85rem; color: var(--text-primary); font-weight: 500;">Privacy Policy</a>
-                </div>
-                <p class="footer-copy">&copy; 2026 RUHI Applications. All rights reserved.</p>
-            </div>
+            <p>&copy; 2026 RU Player. Developed by RUHI Applications.</p>
         </div>
     </footer>
 </body>
