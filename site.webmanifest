@@ -1,0 +1,21 @@
+{
+  "name": "RU Player — Pro 4K HDR & Hi-Fi Media Player",
+  "short_name": "RU Player",
+  "description": "Free, ad-free 4K/8K HDR media player for Windows 11/10 & Android with 200% Super Boost audio and Picture-in-Picture.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#040507",
+  "theme_color": "#040507",
+  "icons": [
+    {
+      "src": "assets/app_icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/RUPlayer_Store_Icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ]
+}

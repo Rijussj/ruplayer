@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RU Player — Free 4K HDR &amp; Hi-Fi Media Player for Windows &amp; Android</title>
+    <meta name="description" content="Download RU Player v1.1 — a free, ad-free 4K/8K HDR media player for Windows 11/10 &amp; Android. Features GPU DirectPlay, 200% audio boost, Picture-in-Picture &amp; lossless FLAC.">
+    <meta name="keywords" content="RU Player, 4K media player, MKV player Windows 11, Android video player, 200% audio boost, FLAC lossless music player, Picture-in-Picture media player, offline ad-free media player, HEVC AV1 player">
+    <meta name="author" content="RUHI Applications">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#040507">
+    <link rel="canonical" href="https://ruhidev321.github.io/ruplayer/">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RU Player">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://ruhidev321.github.io/ruplayer/">
+    <meta property="og:title" content="RU Player — Free 4K HDR &amp; Hi-Fi Media Player for Windows &amp; Android">
+    <meta property="og:description" content="Hardware-accelerated 4K/8K HDR playback, 200% Super Boost dialogue clarity, borderless Picture-in-Picture, and 100% offline privacy. Zero ads, zero tracking.">
+    <meta property="og:image" content="https://ruhidev321.github.io/ruplayer/assets/RUPlayer_Feature_Graphic.png">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="500">
+    <meta property="og:image:alt" content="RU Player 4K HDR &amp; Hi-Fi Media Player Showcase">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="RU Player — Free 4K HDR &amp; Hi-Fi Media Player">
+    <meta name="twitter:description" content="Play 4K/8K MKV &amp; HEVC videos smoothly with 200% Super Boost audio and Picture-in-Picture on Windows 11/10 &amp; Android. 100% free &amp; privacy-first.">
+    <meta name="twitter:image" content="https://ruhidev321.github.io/ruplayer/assets/RUPlayer_Feature_Graphic.png">
+    <meta name="twitter:image:alt" content="RU Player Pro Media Player">
+
+    <!-- Icons & PWA Manifest -->
+    <link rel="icon" type="image/png" href="assets/app_icon.png">
+    <link rel="apple-touch-icon" href="assets/app_icon.png">
+    <link rel="manifest" href="site.webmanifest">
+
+    <!-- Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Structured Data (JSON-LD) for Google Rich Results -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "RUHI Applications",
+          "url": "https://ruhidev321.github.io/ruplayer/",
+          "logo": "https://ruhidev321.github.io/ruplayer/assets/app_icon.png",
+          "email": "rijustore@outlook.com"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "RU Player for Windows",
+          "operatingSystem": "Windows 10, Windows 11",
+          "applicationCategory": "MultimediaApplication",
+          "softwareVersion": "1.1.0",
+          "author": { "@type": "Organization", "name": "RUHI Applications" },
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "downloadUrl": "https://ruhidev321.github.io/ruplayer/downloads/RUPlayer_v1.1.0.msix",
+          "screenshot": "https://ruhidev321.github.io/ruplayer/assets/windows_screenshot_1.png",
+          "featureList": "GPU DirectPlay Acceleration (D3D11VA), 200% Super Boost Audio, Picture-in-Picture Mini Player, Intelligent UTF-8/UTF-16 Subtitles, 24-bit/192kHz Lossless FLAC Music Mode, 100% Offline & Zero Telemetry"
+        },
+        {
+          "@type": "MobileApplication",
+          "name": "RU Player for Android",
+          "operatingSystem": "Android 7.0+",
+          "applicationCategory": "MultimediaApplication",
+          "softwareVersion": "1.1",
+          "author": { "@type": "Organization", "name": "RUHI Applications" },
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "installUrl": "https://play.google.com/store/apps/details?id=com.ruhi.ruplayer",
+          "downloadUrl": "https://ruhidev321.github.io/ruplayer/downloads/RUPlayer_v1.1_Release.apk",
+          "screenshot": "https://ruhidev321.github.io/ruplayer/assets/playstore_android_1.png"
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is RU Player completely free and ad-free?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. RU Player is 100% freeware with zero ads, zero mandatory accounts, and zero telemetry tracking on both Windows and Android."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which video and audio formats does RU Player support?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "RU Player natively plays MKV, MP4, AVI, MOV, FLV, WebM, WMV, TS, 3GP, and M3U8 streams with H.264, HEVC (H.265), AV1, and HDR10 hardware decoding, plus lossless FLAC, ALAC, WAV, MP3, AAC, and Opus audio."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does 200% Super Boost Audio work without distortion?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "RU Player uses a hardware-level LoudnessEnhancer and anti-clipping dynamic gain stage (+6.0 dB) to amplify quiet spoken dialogue up to 200% while protecting speakers from harsh clipping."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I need to install extra codecs or VLC runtimes separately?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Both the Windows MSIX/EXE installers and Android app are 100% self-contained with built-in native decoding engines."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <!-- Ambient Stage Lighting -->
+    <div class="ambient-stage" aria-hidden="true">
+        <div class="ambient-orb orb-primary"></div>
+        <div class="ambient-orb orb-secondary"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-wrap">
+            <a href="#" class="brand">
+                <img src="assets/app_icon.png" alt="RU Player Logo" class="brand-icon">
+                <span class="brand-name">RU Player</span>
+                <span class="brand-badge">v1.1 PRO</span>
+            </a>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="#features">Features</a>
+                <a href="#showcase">Gallery</a>
+                <a href="#specs">Specs</a>
+                <a href="#download">Downloads</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="#download" class="btn btn-primary btn-nav">
+                    <span>Get v1.1</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" onclick="toggleMobileMenu()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="7" x2="21" y2="7"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="17" x2="21" y2="17"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Dropdown Nav -->
+        <div class="mobile-nav" id="mobile-nav">
+            <a href="#features" onclick="closeMobileMenu()">Features</a>
+            <a href="#showcase" onclick="closeMobileMenu()">Gallery</a>
+            <a href="#specs" onclick="closeMobileMenu()">Specifications</a>
+            <a href="#download" onclick="closeMobileMenu()">Downloads</a>
+        </div>
+    </header>
+
+    <main>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <!-- Dynamic OS Detected Pill -->
+            <div class="os-detect-header reveal">
+                <div class="os-badge" id="os-badge">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    <span id="os-badge-icon" class="os-svg-icon">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+                    </span>
+                    <span id="os-badge-text">Windows 11 / 10 Edition</span>
+                </div>
+                <div class="os-divider"></div>
+                <button class="os-switch-btn" id="os-switch-btn" onclick="togglePlatform()">
+                    <span id="os-switch-text">Switch to Android</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M7 16V4M7 4L3 8M7 4L11 8M17 8V20M17 20L13 16M17 20L21 16"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="hero-tagline reveal">
+                <span class="tagline-pill">RELEASE v1.1</span>
+                <span class="tagline-sep">/</span>
+                <span>4K HDR10 DirectPlay</span>
+                <span class="tagline-sep">/</span>
+                <span>200% Acoustic Boost</span>
+            </div>
+
+            <h1 class="hero-title reveal">
+                Cinema-Grade Playback for <br>
+                <span class="gradient-text" id="hero-platform-name">Windows 11 &amp; 10</span>
+            </h1>
+
+            <p class="hero-desc reveal">
+                Engineered for zero-stutter 4K &amp; 8K HDR movies, bit-perfect 24-bit Hi-Fi audio, intelligent 5.1 dialogue clarity, and borderless Picture-in-Picture. Completely offline and telemetry-free.
+            </p>
+
+            <div class="hero-actions reveal">
+                <!-- Windows Mode Actions -->
+                <a href="#windows-downloads" id="hero-win-cta" class="btn btn-primary btn-lg">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                    </svg>
+                    <span>Download for Windows (v1.1)</span>
+                </a>
+                <a href="https://apps.microsoft.com/search?query=RU+Player" target="_blank" rel="noopener" id="hero-ms-badge" class="hero-store-badge ms-store-badge">
+                    <img src="assets/get-it-from-microsoft-badge.svg" alt="Get it from Microsoft" class="store-badge-img">
+                </a>
+
+                <!-- Android Mode Actions -->
+                <a href="https://play.google.com/store/apps/details?id=com.ruhi.ruplayer" target="_blank" rel="noopener" id="hero-play-badge" class="hero-store-badge play-store-badge" style="display: none;">
+                    <img src="assets/get-it-on-google-play-badge.webp" alt="Get it on Google Play" class="store-badge-img">
+                </a>
+                <a href="downloads/RUPlayer_v1.1_Release.apk" id="hero-android-apk-btn" class="btn btn-secondary btn-lg" style="display: none;" download>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                    </svg>
+                    <span>Direct APK (v1.1)</span>
+                </a>
+
+                <!-- Common Explore Features Link -->
+                <a href="#features" class="btn btn-secondary btn-lg">
+                    <span>Explore Architecture</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 9l6 6 6-6"/>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Dynamic Platform Visual Showcase -->
+            <div class="hero-showcase reveal">
+                <div class="showcase-backlight" aria-hidden="true"></div>
+
+                <!-- Windows View -->
+                <div id="windows-view" class="platform-view active">
+                    <div class="mockup-frame windows-mockup">
+                        <div class="mockup-header">
+                            <div class="window-controls-left">
+                                <span class="dot dot-red"></span>
+                                <span class="dot dot-yellow"></span>
+                                <span class="dot dot-green"></span>
+                            </div>
+                            <div class="mockup-title">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="color:#38BDF8;"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+                                <span>RU Player — 4K HDR10 Hardware Pipeline</span>
+                            </div>
+                            <div class="window-status-pill">
+                                <span class="pill-pulse"></span>
+                                Direct3D 11 • 60 FPS
+                            </div>
+                        </div>
+                        <div class="mockup-viewport">
+                            <img src="assets/windows_screenshot_1.png" alt="RU Player Windows 11 Master Screenshot - 4K UHD Video Playback">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Android View -->
+                <div id="android-view" class="platform-view">
+                    <div class="mockup-frame android-mockup">
+                        <div class="phone-mockup-wrapper">
+                            <div class="phone-frame">
+                                <div class="phone-speaker"></div>
+                                <div class="phone-camera-punch"></div>
+                                <img src="assets/playstore_android_1.png" alt="RU Player Android App Interface">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Studio Telemetry & Metrics Strip -->
+    <section class="metrics-band">
+        <div class="container">
+            <div class="metrics-grid">
+                <div class="metric-item">
+                    <span class="metric-value">4K / 8K</span>
+                    <span class="metric-label">HDR10 Hardware Decode</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-value">200%</span>
+                    <span class="metric-label">Dynamic Dialogue Boost</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-value">24-bit</span>
+                    <span class="metric-label">192kHz Lossless Audio</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-value">0 Bytes</span>
+                    <span class="metric-label">Telemetry &amp; Tracking</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Codec & Technology Matrix Strip -->
+    <div class="codec-strip">
+        <div class="container">
+            <div class="codec-strip-inner">
+                <span class="codec-label">Direct-Play Matrix</span>
+                <span class="codec-chip">MKV</span>
+                <span class="codec-chip">MP4</span>
+                <span class="codec-chip">HEVC / H.265</span>
+                <span class="codec-chip">AV1</span>
+                <span class="codec-chip">H.264</span>
+                <span class="codec-chip">HDR10</span>
+                <span class="codec-chip">FLAC 24-bit</span>
+                <span class="codec-chip">ALAC</span>
+                <span class="codec-chip">M3U8 Stream</span>
+                <span class="codec-chip">DirectX 11</span>
+                <span class="codec-chip">Media3 ExoPlayer</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Features Bento Grid -->
+    <section id="features" class="section">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="section-eyebrow">ARCHITECTURE</span>
+                <h2>Built Like Pro Studio Software</h2>
+                <p>Hardware-accelerated rendering, acoustic precision, and zero background bloat across desktop and mobile.</p>
+            </div>
+
+            <div class="bento-grid">
+                <!-- Feature 1 (Wide Hero Card) -->
+                <div class="card bento-wide spotlight-card reveal">
+                    <div class="bento-content">
+                        <div class="card-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                            </svg>
+                        </div>
+                        <h3>GPU DirectPlay Acceleration</h3>
+                        <p>Native DirectX / D3D11VA on Windows and Media3 ExoPlayer hardware decoders on Android offload video frames straight to your GPU, delivering rock-solid 60fps 4K &amp; 8K HDR playback with near-zero CPU overhead.</p>
+                        <div class="bento-telemetry">
+                            <span class="card-tag">Direct3D 11 &amp; Media3</span>
+                            <span class="telemetry-chip">Zero Frame Drops</span>
+                            <span class="telemetry-chip">10-Bit Color</span>
+                        </div>
+                    </div>
+                    <div class="bento-visual pipeline-visual" aria-hidden="true">
+                        <div class="pipeline-node">
+                            <span class="node-k">INPUT</span>
+                            <span class="node-v">4K HEVC</span>
+                        </div>
+                        <div class="pipeline-arrow">→</div>
+                        <div class="pipeline-node node-active">
+                            <span class="node-k">GPU</span>
+                            <span class="node-v">D3D11VA</span>
+                        </div>
+                        <div class="pipeline-arrow">→</div>
+                        <div class="pipeline-node">
+                            <span class="node-k">OUTPUT</span>
+                            <span class="node-v">60 FPS HDR</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 2 (Wide Card with Equalizer Visual) -->
+                <div class="card bento-wide spotlight-card reveal">
+                    <div class="bento-content">
+                        <div class="card-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                            </svg>
+                        </div>
+                        <h3>200% Super Boost &amp; 5.1 Clarity</h3>
+                        <p>Hardware-level LoudnessEnhancer doubles maximum output without harsh clipping, while smart channel mapping keeps quiet spoken dialogue crisp on laptops, phones, and stereo setups.</p>
+                        <div class="bento-telemetry">
+                            <span class="card-tag">+6.0 dB Dynamic Gain</span>
+                            <span class="telemetry-chip">Anti-Clip Limiter</span>
+                        </div>
+                    </div>
+                    <div class="bento-visual eq-visual" aria-hidden="true">
+                        <div class="eq-bars">
+                            <span style="--h: 35%"></span>
+                            <span style="--h: 68%"></span>
+                            <span style="--h: 92%"></span>
+                            <span style="--h: 58%"></span>
+                            <span style="--h: 84%"></span>
+                            <span style="--h: 100%"></span>
+                            <span style="--h: 72%"></span>
+                            <span style="--h: 48%"></span>
+                            <span style="--h: 80%"></span>
+                            <span style="--h: 62%"></span>
+                        </div>
+                        <span class="eq-caption">LOUDNESS GAIN: +200%</span>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="card spotlight-card reveal">
+                    <div class="card-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <rect x="12" y="9" width="8" height="6" rx="1" ry="1"></rect>
+                        </svg>
+                    </div>
+                    <h3>Picture-in-Picture</h3>
+                    <p>Detachable floating window stays always-on-top while you code, browse, or game. Supports corner snapping and instant full-screen restore.</p>
+                    <span class="card-tag">Always On Top • Borderless</span>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="card spotlight-card reveal">
+                    <div class="card-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                            <line x1="4" y1="22" x2="4" y2="15"></line>
+                        </svg>
+                    </div>
+                    <h3>Intelligent Subtitles</h3>
+                    <p>Automatic UTF-8/UTF-16 encoding detection eliminates garbled characters. Supports embedded MKV tracks, .SRT, and microsecond delay sync.</p>
+                    <span class="card-tag">SRT, ASS, SSA, VTT</span>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="card spotlight-card reveal">
+                    <div class="card-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 18V5l12-2v13"></path>
+                            <circle cx="6" cy="18" r="3"></circle>
+                            <circle cx="18" cy="16" r="3"></circle>
+                        </svg>
+                    </div>
+                    <h3>Hi-Fi Lossless Music</h3>
+                    <p>Dedicated music player mode with live FFT audio visualizer, seamless playlist queuing, and native 24-bit/192kHz bit-perfect FLAC decoding.</p>
+                    <span class="card-tag">FLAC, ALAC, WAV, DSD</span>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="card spotlight-card reveal">
+                    <div class="card-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </div>
+                    <h3>100% Air-Gapped Privacy</h3>
+                    <p>Zero analytics, zero telemetry, zero mandatory cloud accounts, and zero ads. Your media library and watch history never leave your device.</p>
+                    <span class="card-tag">Air-Gapped • No Tracking</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screenshots Showcase Section -->
+    <section id="showcase" class="section section-tinted">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="section-eyebrow">INTERFACE</span>
+                <h2>Designed for High-Resolution Screens</h2>
+                <p id="gallery-subtitle">Showing official Windows 11 / 10 high-resolution desktop screenshots.</p>
+            </div>
+
+            <!-- Windows Screenshots Gallery -->
+            <div id="windows-gallery" class="gallery-view gallery-grid active">
+                <div class="gallery-card spotlight-card" onclick="openLightbox('assets/windows_screenshot_1.png', 'Windows 11: 4K UHD Video Playback & Dynamic Controls')">
+                    <div class="gallery-img-wrap">
+                        <img src="assets/windows_screenshot_1.png" alt="Windows 11: 4K UHD Video Playback & Dynamic Controls" loading="lazy">
+                        <span class="zoom-pill" aria-hidden="true">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                        </span>
+                    </div>
+                    <div class="gallery-caption">4K UHD Video Playback &amp; Controls</div>
+                </div>
+
+                <div class="gallery-card spotlight-card" onclick="openLightbox('assets/windows_screenshot_2.png', 'Windows 11: Playlist & History Media Queue')">
+                    <div class="gallery-img-wrap">
+                        <img src="assets/windows_screenshot_2.png" alt="Windows 11: Playlist & History Media Queue" loading="lazy">
+                        <span class="zoom-pill" aria-hidden="true">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                        </span>
+                    </div>
+                    <div class="gallery-caption">Playlist &amp; History Sidebar</div>
+                </div>
+
+                <div class="gallery-card spotlight-card" onclick="openLightbox('assets/windows_screenshot_3.png', 'Windows 11: Drag & Drop 4K/8K HDR Welcome Screen')">
+                    <div class="gallery-img-wrap">
+                        <img src="assets/windows_screenshot_3.png" alt="Windows 11: Drag & Drop 4K/8K HDR Welcome Screen" loading="lazy">
+                        <span class="zoom-pill" aria-hidden="true">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                        </span>
+                    </div>
+                    <div class="gallery-caption">Drag &amp; Drop 4K/8K HDR Screen</div>
+                </div>
+            </div>
+
+            <!-- Android Screenshots Gallery -->
+            <div id="android-gallery" class="gallery-view gallery-grid" style="display: none;">
+                <div class="gallery-card spotlight-card" onclick="openLightbox('assets/playstore_android_1.png', 'Android: Smart Video & Audio Media Library')">
+                    <div class="gallery-img-wrap">
+                        <img src="assets/playstore_android_1.png" alt="Smart Video & Audio Library" loading="lazy">
+                        <span class="zoom-pill" aria-hidden="true">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                        </span>
+                    </div>
+                    <div class="gallery-caption">Smart Video &amp; Audio Library</div>
+                </div>
+
+                <div class="gallery-card spotlight-card" onclick="openLightbox('assets/playstore_android_2.png', 'Android: Hi-Fi Music Mode & Audio Visualizer')">
+                    <div class="gallery-img-wrap">
+                        <img src="assets/playstore_android_2.png" alt="Hi-Fi Music Mode & Audio Visualizer" loading="lazy">
+                        <span class="zoom-pill" aria-hidden="true">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                        </span>
+                    </div>
+                    <div class="gallery-caption">Hi-Fi Music &amp; Audio Boost</div>
+                </div>
+
+                <div class="gallery-card spotlight-card" onclick="openLightbox('assets/playstore_android_3.png', 'Android: Fluid 4K UHD Video Playback & Gestures')">
+                    <div class="gallery-img-wrap">
+                        <img src="assets/playstore_android_3.png" alt="Fluid 4K UHD Video Playback with Gestures" loading="lazy">
+                        <span class="zoom-pill" aria-hidden="true">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                        </span>
+                    </div>
+                    <div class="gallery-caption">Fluid 4K UHD Video Playback</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Hub -->
+    <section id="download" class="section download-section">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="section-eyebrow">DISTRIBUTION</span>
+                <h2>Get RU Player v1.1 Today</h2>
+                <p>Self-contained, cryptographically signed, and ready to install on your operating system.</p>
+            </div>
+
+            <div class="download-box reveal">
+                <!-- Windows Downloads Panel -->
+                <div id="windows-downloads" class="download-panel">
+                    <div class="download-platform-header">
+                        <div class="platform-icon-box">
+                            <svg class="platform-logo" viewBox="0 0 24 24" fill="#38BDF8">
+                                <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>RU Player for Windows</h3>
+                            <p style="color: var(--text-secondary); font-size: 14px;">Compatible with 64-bit Windows 11 &amp; Windows 10 (v1809+)</p>
+                        </div>
+                    </div>
+
+                    <div class="download-options">
+                        <a href="https://apps.microsoft.com/search?query=RU+Player" target="_blank" rel="noopener" class="dl-card dl-card-featured spotlight-card">
+                            <div>
+                                <span class="dl-tag tag-cyan">Recommended • Official Store</span>
+                                <h4>Get it from Microsoft Store</h4>
+                                <img src="assets/get-it-from-microsoft-badge.svg" alt="Get it from Microsoft" class="dl-badge-img">
+                                <p>Official Windows Store install with automatic background updates &amp; verified security.</p>
+                            </div>
+                            <span class="dl-meta">Microsoft Store • Free</span>
+                        </a>
+
+                        <a href="downloads/RUPlayer_v1.1.0.msix" class="dl-card spotlight-card" download>
+                            <div>
+                                <span class="dl-tag tag-indigo">Modern Package</span>
+                                <h4>MSIX Package (v1.1.0)</h4>
+                                <p>Direct modern Windows 11 &amp; 10 package. One-click install with clean uninstall.</p>
+                            </div>
+                            <span class="dl-meta">~223 MB • Signed FullTrust</span>
+                        </a>
+
+                        <a href="downloads/RU Player Setup.exe" class="dl-card spotlight-card" download>
+                            <div>
+                                <span class="dl-tag tag-muted">Offline Setup</span>
+                                <h4>Setup Installer (.exe)</h4>
+                                <p>Classic desktop Windows installer. Works offline on any Windows 10/11 64-bit PC.</p>
+                            </div>
+                            <span class="dl-meta">~128 MB • Single-File Setup</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Android Downloads Panel -->
+                <div id="android-downloads" class="download-panel" style="display: none;">
+                    <div class="download-platform-header">
+                        <img src="assets/RUPlayer_Store_Icon.png" alt="RU Player Play Store Icon" class="android-store-avatar">
+                        <div>
+                            <h3>RU Player for Android</h3>
+                            <p style="color: var(--text-secondary); font-size: 14px;">Compatible with Android 7.0 (Nougat) up to Android 16 (Target SDK 36)</p>
+                        </div>
+                    </div>
+
+                    <div class="download-options">
+                        <a href="https://play.google.com/store/apps/details?id=com.ruhi.ruplayer" target="_blank" rel="noopener" class="dl-card dl-card-featured spotlight-card">
+                            <div>
+                                <span class="dl-tag tag-emerald">Recommended • Official Store</span>
+                                <h4>Get it on Google Play</h4>
+                                <img src="assets/get-it-on-google-play-badge.webp" alt="Get it on Google Play" class="dl-badge-img">
+                                <p>Official verified install with automatic background updates &amp; Google Play Protect.</p>
+                            </div>
+                            <span class="dl-meta">Google Play Store • Free</span>
+                        </a>
+
+                        <a href="downloads/RUPlayer_v1.1_Release.apk" class="dl-card spotlight-card" download>
+                            <div>
+                                <span class="dl-tag tag-muted">Offline Sideload</span>
+                                <h4>Release APK (v1.1)</h4>
+                                <p>Direct offline APK install for any Android phone.</p>
+                            </div>
+                            <span class="dl-meta">~14.8 MB • Signed Release</span>
+                        </a>
+
+                        <a href="downloads/RUPlayer_v1.1_Release.aab" class="dl-card spotlight-card" download>
+                            <div>
+                                <span class="dl-tag tag-muted">Store Bundle</span>
+                                <h4>Play Store Bundle (.aab)</h4>
+                                <p>Official Android App Bundle for Google Play Console.</p>
+                            </div>
+                            <span class="dl-meta">~14.3 MB • Play Console Ready</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Alternative Platform Switcher Link -->
+                <div class="switch-alternative-box" id="switch-alternative-box">
+                    Looking for mobile? <a href="javascript:void(0)" onclick="togglePlatform()">Switch to Android Mobile version &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Specifications Section -->
+    <section id="specs" class="section section-tinted">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="section-eyebrow">SPECIFICATIONS</span>
+                <h2>Technical Capabilities</h2>
+                <p>Industrial-grade playback codecs and modern hardware acceleration pipelines.</p>
+            </div>
+
+            <div class="specs-table">
+                <!-- Video Codecs -->
+                <div class="spec-category-card spotlight-card reveal">
+                    <h4>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line></svg>
+                        Video Formats &amp; Codecs
+                    </h4>
+                    <p>
+                        MP4, MKV, AVI, MOV, FLV, WebM, WMV, TS, 3GP, M3U8 Streams.<br>
+                        <strong>Decoders:</strong> H.264 (AVC), H.265 (HEVC), AV1, VP9, MPEG-4, VC-1.<br>
+                        <strong>Resolution:</strong> SD, 720p, 1080p Full HD, 4K UHD, 8K Ultra HD, HDR10.
+                    </p>
+                </div>
+
+                <!-- Audio Codecs -->
+                <div class="spec-category-card spotlight-card reveal">
+                    <h4>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+                        Audio Formats &amp; Super Boost
+                    </h4>
+                    <p>
+                        MP3, FLAC, WAV, M4A, AAC, WMA, OGG, Opus.<br>
+                        <strong>Audio Boost:</strong> Hardware-accelerated up to 200% with LoudnessEnhancer.<br>
+                        <strong>Output:</strong> Stereo, 5.1 Surround, Lossless 24-bit/192kHz Hi-Fi audio.
+                    </p>
+                </div>
+
+                <!-- Subtitles & Streams -->
+                <div class="spec-category-card spotlight-card reveal">
+                    <h4>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                        Subtitles &amp; Encodings
+                    </h4>
+                    <p>
+                        SRT, ASS, SSA, VTT, SUB, Embedded Tracks.<br>
+                        <strong>Character Encoding:</strong> Auto UTF-8, UTF-16, ANSI/Latin1 conversion.<br>
+                        <strong>Sync Controls:</strong> Microsecond audio/subtitle delay adjustment.
+                    </p>
+                </div>
+
+                <!-- Hardware & OS Support -->
+                <div class="spec-category-card spotlight-card reveal">
+                    <h4>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line></svg>
+                        Platform Compatibility
+                    </h4>
+                    <p>
+                        <strong>Windows:</strong> 64-bit Windows 11 &amp; Windows 10 (v1809 or later).<br>
+                        <strong>Android:</strong> Android 7.0 (Nougat) up to Android 16 (API 36).<br>
+                        <strong>Dependencies:</strong> 100% Self-Contained. Zero extra runtimes needed.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Frequently Asked Questions (SEO & User Help) -->
+    <section id="faq" class="section">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="section-eyebrow">FAQ</span>
+                <h2>Frequently Asked Questions</h2>
+                <p>Quick answers about codec support, 200% Super Boost audio, and offline privacy.</p>
+            </div>
+
+            <div class="faq-list">
+                <details class="faq-item spotlight-card reveal" open>
+                    <summary>Is RU Player completely free and ad-free?</summary>
+                    <p>Yes. RU Player is 100% freeware with zero ads, zero mandatory accounts, and zero telemetry tracking on both Windows 11/10 and Android.</p>
+                </details>
+
+                <details class="faq-item spotlight-card reveal">
+                    <summary>Which video and audio formats does RU Player support?</summary>
+                    <p>RU Player natively plays MKV, MP4, AVI, MOV, FLV, WebM, WMV, TS, 3GP, and M3U8 streams with H.264, HEVC (H.265), AV1, and HDR10 hardware decoding, plus lossless FLAC, ALAC, WAV, MP3, AAC, and Opus audio.</p>
+                </details>
+
+                <details class="faq-item spotlight-card reveal">
+                    <summary>How does 200% Super Boost Audio work without distortion?</summary>
+                    <p>RU Player uses a hardware-level LoudnessEnhancer and anti-clipping dynamic gain stage (+6.0 dB) to amplify quiet spoken dialogue up to 200% while protecting speakers from harsh clipping.</p>
+                </details>
+
+                <details class="faq-item spotlight-card reveal">
+                    <summary>Do I need to install extra codecs or VLC runtimes separately?</summary>
+                    <p>No. Both the Windows MSIX/EXE installers and Android app are 100% self-contained with built-in native decoding engines.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- Lightbox Modal for Screenshots -->
+    <div id="lightbox-modal" class="lightbox" style="display: none;" onclick="closeLightbox()">
+        <button class="lightbox-close" aria-label="Close Preview" onclick="closeLightbox()">&times;</button>
+        <img id="lightbox-img" class="lightbox-content" src="" alt="Screenshot Full View" onclick="event.stopPropagation()">
+        <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div>
+                    <div class="brand" style="margin-bottom: 12px;">
+                        <img src="assets/app_icon.png" alt="Logo" class="brand-icon" style="width:30px; height:30px;">
+                        <span class="brand-name" style="font-size: 19px;">RU Player</span>
+                    </div>
+                    <p class="footer-tagline">
+                        A precision, hardware-accelerated media player crafted for Windows and Android by RUHI Applications.
+                    </p>
+                </div>
+                <div class="footer-columns">
+                    <div class="footer-col">
+                        <h5>Product</h5>
+                        <a href="#features">Architecture</a>
+                        <a href="#showcase">Gallery</a>
+                        <a href="#specs">Specifications</a>
+                        <a href="#download">Downloads</a>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Platforms</h5>
+                        <a href="javascript:void(0)" onclick="switchPlatform('windows', true); document.getElementById('download').scrollIntoView({behavior:'smooth'});">Windows 11 / 10</a>
+                        <a href="javascript:void(0)" onclick="switchPlatform('android', true); document.getElementById('download').scrollIntoView({behavior:'smooth'});">Android Mobile</a>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Legal</h5>
+                        <a href="privacy.html">Privacy Policy</a>
+                        <a href="terms.html">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 RU Player. Developed by RUHI Applications. All rights reserved.</p>
+                <span class="footer-version">BUILD v1.1 PRO • ZERO TELEMETRY</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
