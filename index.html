@@ -1,343 +1,1069 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="RU Player - A premium, hardware-accelerated WPF media player for Windows. Enjoy seamless playback for all video and audio formats with a beautiful dark interface.">
-    <title>RU Player - Premium Media Player for Windows</title>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Stylesheet -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>File Manager: Files &amp; Cleaner — Offline Android File Explorer</title>
+  <meta name="description" content="Download File Manager: Files &amp; Cleaner for Android. A fast, private, 100% offline file explorer with built-in ZIP, PDF, Photo, Video, Audio, Text &amp; APK viewers plus Storage Cleaner." />
+  <meta name="keywords" content="file manager android, offline file explorer, storage cleaner, zip extractor, pdf viewer, apk viewer, media player, dark mode file manager, Ruhi Applications" />
+  <meta name="author" content="Ruhi Applications" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="canonical" href="https://filemanager.ruhiapps.in/" />
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="icon.png" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="File Manager: Files &amp; Cleaner" />
+  <meta property="og:url" content="https://filemanager.ruhiapps.in/" />
+  <meta property="og:title" content="File Manager: Files &amp; Cleaner — Offline Android File Explorer" />
+  <meta property="og:description" content="Fast, private, ad-free Android file manager with built-in ZIP, PDF, media players, APK viewer &amp; Storage Cleaner." />
+  <meta property="og:image" content="https://filemanager.ruhiapps.in/icon.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="File Manager: Files &amp; Cleaner" />
+  <meta name="twitter:description" content="100% offline Android file explorer with ZIP, PDF, media player, APK viewer &amp; dark mode." />
+  <meta name="twitter:image" content="https://filemanager.ruhiapps.in/icon.png" />
+
+  <!-- Structured Data: SoftwareApplication & FAQ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "File Manager: Files & Cleaner",
+    "operatingSystem": "Android 7.0+",
+    "applicationCategory": "UtilitiesApplication",
+    "identifier": "com.ruapps.smartfilemanager",
+    "author": { "@type": "Organization", "name": "Ruhi Applications" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Fast, private, 100% offline Android file manager with built-in ZIP, PDF, Photo, Video, Audio, Text & APK viewers plus Storage Cleaner."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does File Manager: Files & Cleaner work offline?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. The app does not declare the INTERNET permission and works 100% offline with zero data collection." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I upload files from Chrome or WhatsApp using this app?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. It supports Android's standard GET_CONTENT picker so you can select and attach any local file directly from browsers and messaging apps." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I open ZIP, PDF, videos, and APKs inside the app?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. All seven viewers/players are built right into the app — photos, audio, fullscreen video, PDFs, text/code, ZIP archives, and APK details." }
+      },
+      {
+        "@type": "Question",
+        "name": "Are there any ads or trackers?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. The app is completely free of ads, trackers, and in-app purchase popups." }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f6f8fc;
+      --ink: #0a0e1a;
+      --ink-2: #3b4459;
+      --muted: #667085;
+      --line: #e5eaf3;
+      --blue: #0062f5;
+      --blue-deep: #0047c4;
+      --cyan: #00b4ff;
+      --dark: #070b14;
+      --dark-card: #0f1626;
+      --dark-line: #1d2840;
+      --radius-lg: 24px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 86px; }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85em;
+      background: #edf2fb;
+      color: var(--ink);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    /* Glass Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border-bottom: 1px solid rgba(229, 234, 243, 0.85);
+    }
+
+    .nav {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 1.04rem;
+      letter-spacing: -0.025em;
+    }
+    .brand img { width: 34px; height: 34px; object-fit: contain; }
+
+    .nav-center { display: flex; gap: 4px; }
+    .nav-center a {
+      text-decoration: none;
+      color: var(--ink-2);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-center a:hover { background: var(--bg-soft); color: var(--ink); }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-dl {
+      text-decoration: none;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .nav-dl:hover {
+      background: var(--blue);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(0, 98, 245, 0.25);
+    }
+
+    .menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--line);
+      background: #ffffff;
+      padding: 12px 24px 18px;
+    }
+    .mobile-drawer.open { display: grid; gap: 4px; }
+    .mobile-drawer a {
+      text-decoration: none;
+      color: var(--ink-2);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+    .mobile-drawer a:hover { background: var(--bg-soft); color: var(--ink); }
+
+    /* Hero */
+    .hero-wrap {
+      position: relative;
+      background:
+        radial-gradient(680px 420px at 80% 24%, rgba(0, 180, 255, 0.13), transparent 70%),
+        radial-gradient(560px 360px at 14% 12%, rgba(0, 98, 245, 0.08), transparent 65%),
+        linear-gradient(180deg, #fafcff 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(10, 14, 26, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(10, 14, 26, 0.03) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 80% 75% at 50% 35%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 35%, #000 30%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .hero {
+      position: relative;
+      padding: 72px 0 68px;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--blue);
+      background: #edf4ff;
+      border: 1px solid #d0e2ff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+
+    .pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 0 3px rgba(0, 98, 245, 0.2);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.45rem, 5.1vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.03;
+      letter-spacing: -0.042em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 .grad {
+      background: linear-gradient(135deg, #0052e0 0%, #00a3ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero .lead {
+      font-size: 1.08rem;
+      color: var(--ink-2);
+      max-width: 510px;
+      margin-bottom: 30px;
+      font-weight: 500;
+    }
+
+    .cta-group { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+    .play-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--ink);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 22px 12px 17px;
+      border-radius: 14px;
+      box-shadow: 0 14px 30px rgba(10, 14, 26, 0.22);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    .play-badge:hover {
+      transform: translateY(-2px);
+      background: #141c2f;
+      box-shadow: 0 18px 36px rgba(10, 14, 26, 0.28);
+    }
+    .play-badge .txt { display: flex; flex-direction: column; line-height: 1.08; }
+    .play-badge .sm { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.08em; color: #b7c0d4; font-weight: 600; }
+    .play-badge .lg { font-size: 1.08rem; font-weight: 700; margin-top: 2px; letter-spacing: -0.015em; }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 14px 22px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-outline:hover { border-color: var(--ink); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(10, 14, 26, 0.06); }
+
+    .trust-row {
+      margin-top: 24px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .trust-row span { display: inline-flex; align-items: center; gap: 6px; }
+    .check { color: var(--blue); font-weight: 800; }
+
+    /* Interactive Real-Screenshot Phone Stage */
+    .phone-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: 286px;
+      border-radius: 44px;
+      background: linear-gradient(145deg, #1d2436 0%, #090d16 55%, #161d2e 100%);
+      padding: 10px;
+      box-shadow:
+        0 38px 80px rgba(10, 14, 26, 0.28),
+        0 12px 28px rgba(0, 98, 245, 0.14),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .phone-frame:hover { transform: translateY(-4px); }
+
+    .phone-viewport {
+      position: relative;
+      border-radius: 34px;
+      overflow: hidden;
+      background: #0d1018;
+      aspect-ratio: 585 / 1280;
+    }
+
+    .phone-camera {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #090d16;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.12);
+      z-index: 4;
+    }
+
+    .phone-viewport img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .phone-viewport img.active { opacity: 1; }
+
+    .screen-tabs {
+      display: inline-flex;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+    }
+    .screen-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .screen-tab.active {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(10, 14, 26, 0.08);
+    }
+
+    /* Stats Strip */
+    .stats-strip {
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--line);
+    }
+    .stats-grid {
+      padding: 30px 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+    .stat strong {
+      display: block;
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .stat span { font-size: 0.83rem; color: var(--muted); font-weight: 500; }
+
+    /* Sections & Bento */
+    .section { padding: 88px 0; }
+    .sec-head { max-width: 620px; margin-bottom: 44px; }
+    .sec-head .eyebrow {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .sec-head h2 {
+      font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .sec-head p { color: var(--muted); font-size: 1.03rem; }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 18px;
+    }
+    .b-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      grid-column: span 2;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .b-card:hover {
+      transform: translateY(-3px);
+      border-color: #c3d4f0;
+      box-shadow: 0 16px 36px rgba(0, 98, 245, 0.07);
+    }
+    .b-card.wide { grid-column: span 3; }
+    .b-card.dark {
+      background: var(--dark);
+      color: #f4f3ef;
+      border-color: var(--dark-line);
+    }
+    .b-card.dark p { color: #9aa5ba; }
+    .b-card.dark .b-icon { background: rgba(0, 180, 255, 0.14); color: #38bdf8; border-color: rgba(56, 189, 248, 0.26); }
+
+    .b-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .b-card h3 { font-size: 1.16rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .b-card p { font-size: 0.94rem; color: var(--ink-2); }
+
+    .format-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+    .format-tags span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+    }
+    .b-card.dark .format-tags span {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.13);
+      color: #d6e1f2;
+    }
+
+    /* Inside the App Real Gallery */
+    .gallery-section {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .shot-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .shot-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(10, 14, 26, 0.08);
+    }
+    .shot-card.landscape { grid-column: span 3; display: grid; grid-template-columns: 1.55fr 1fr; align-items: center; gap: 28px; }
+
+    .shot-img-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0d1018;
+      border: 1px solid var(--line);
+      aspect-ratio: 9 / 16;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .shot-card.landscape .shot-img-wrap { aspect-ratio: 16 / 9; }
+    .shot-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .shot-meta .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+    .shot-meta h3 { font-size: 1.08rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .shot-meta p { font-size: 0.89rem; color: var(--muted); }
+
+    /* Obsidian Security Band */
+    .dark-band {
+      position: relative;
+      background:
+        radial-gradient(600px 340px at 85% 20%, rgba(0, 180, 255, 0.14), transparent 70%),
+        radial-gradient(500px 300px at 15% 85%, rgba(0, 98, 245, 0.14), transparent 70%),
+        var(--dark);
+      color: #f4f3ef;
+      padding: 88px 0;
+    }
+    .sec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .dark-band .eyebrow { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #38bdf8; }
+    .dark-band h2 { font-size: clamp(1.9rem, 3.5vw, 2.55rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin: 10px 0 14px; }
+    .dark-band p { color: #9aa5ba; font-size: 1rem; margin-bottom: 24px; }
+
+    .manifest-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      margin-bottom: 24px;
+    }
+    .manifest-pill .ok { color: #34d399; font-weight: 700; }
+
+    .sec-list { display: grid; gap: 12px; }
+    .sec-item {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-line);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .sec-item strong { display: block; font-size: 0.97rem; margin-bottom: 3px; }
+    .sec-item span { font-size: 0.87rem; color: #9aa5ba; }
+    .sec-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(0, 180, 255, 0.14);
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    /* FAQ */
+    .faq-wrap { max-width: 780px; margin: 0 auto; }
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+      padding: 20px 0;
+    }
+    .faq-item summary {
+      font-weight: 700;
+      font-size: 1.03rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.35rem;
+      color: var(--blue);
+      font-weight: 500;
+      transition: transform 0.2s ease;
+    }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p { color: var(--ink-2); font-size: 0.95rem; margin-top: 10px; max-width: 680px; }
+
+    /* Final CTA */
+    .final-cta {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      background:
+        radial-gradient(480px 260px at 85% 20%, rgba(0, 212, 255, 0.34), transparent 70%),
+        linear-gradient(135deg, #004be0 0%, #007bff 100%);
+      color: #ffffff;
+      padding: 60px 40px;
+      text-align: center;
+      box-shadow: 0 28px 64px rgba(0, 98, 245, 0.26);
+      margin-bottom: 72px;
+    }
+    .final-cta img { width: 70px; height: 70px; object-fit: contain; margin-bottom: 18px; filter: drop-shadow(0 12px 22px rgba(0,0,0,0.22)); }
+    .final-cta h2 { font-size: clamp(1.85rem, 3.6vw, 2.6rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 10px; }
+    .final-cta p { font-size: 1.04rem; color: rgba(255,255,255,0.9); max-width: 520px; margin: 0 auto 28px; }
+    .final-cta .play-badge { background: #ffffff; color: var(--ink); box-shadow: 0 12px 28px rgba(0,0,0,0.2); }
+    .final-cta .play-badge .sm { color: #525d73; }
+    .final-cta .play-badge:hover { background: #f3f7fe; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 36px 0 48px;
+      background: var(--bg-soft);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .footer-links a { color: var(--ink-2); text-decoration: none; font-weight: 500; }
+    .footer-links a:hover { color: var(--blue); }
+
+    /* Scroll Reveal */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding: 52px 0 58px; }
+      .hero .lead { margin-left: auto; margin-right: auto; }
+      .cta-group, .trust-row { justify-content: center; }
+      .b-card, .b-card.wide { grid-column: span 6; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .shot-card.landscape { grid-column: span 1; grid-template-columns: 1fr; }
+      .sec-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .nav-center { display: none; }
+      .menu-btn { display: inline-flex; }
+      .final-cta { padding: 44px 22px; }
+      .section { padding: 60px 0; }
+    }
+  </style>
 </head>
 <body>
-    <!-- Navbar -->
-    <header class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <img src="assets/app_icon.png" alt="RU Player Logo" class="logo-img">
-                <span class="logo-text">RU <span class="accent-text">Player</span></span>
-            </div>
-            <nav class="nav-links">
-                <a href="#features">Features</a>
-                <a href="#interface">Interface</a>
-                <a href="#download" class="btn btn-secondary">Download Now</a>
-            </nav>
-        </div>
-    </header>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img src="icon.png" alt="File Manager icon" width="34" height="34" />
+        <span>File Manager</span>
+      </a>
+      <nav class="nav-center" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#screens">Screenshots</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-dl" href="https://play.google.com/store/apps/details?id=com.ruapps.smartfilemanager" target="_blank" rel="noopener noreferrer">Download</a>
+        <button class="menu-btn" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+      <a href="#features">Features</a>
+      <a href="#screens">Screenshots</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
+    </nav>
+  </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-bg-gradient"></div>
-        <div class="hero-container">
-            <div class="hero-content">
-                <div class="badge">Windows App v1.0.0</div>
-                <h1 class="hero-title">Experience Media Like <br><span class="gradient-text">Never Before</span></h1>
-                <p class="hero-subtitle">RU Player is a premium, hardware-accelerated media player designed for Windows. Plays all formats—from 4K Ultra HD videos to high-fidelity audio tracks—with a gorgeous dark mode interface.</p>
-                <div class="hero-actions">
-                    <a href="../RU Player Setup.exe" class="btn btn-primary btn-large download-link" download>
-                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
-                        </svg>
-                        Download Installer
-                    </a>
-                    <a href="#features" class="btn btn-tertiary">
-                        Learn More
-                        <svg class="btn-icon-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                            <path d="M5 12h14M12 5l7 7-7 7"/>
-                        </svg>
-                    </a>
-                </div>
-                <div class="hero-specs">
-                    <span class="spec-item"><span class="bullet">✓</span> Plays MP4, MKV, MP3, WAV...</span>
-                    <span class="spec-item"><span class="bullet">✓</span> GPU Hardware Accelerated</span>
-                    <span class="spec-item"><span class="bullet">✓</span> Auto-Update System</span>
-                </div>
-            </div>
-            <div class="hero-visual">
-                <div class="mockup-wrapper">
-                    <div class="mockup-glow"></div>
-                    <img src="assets/ruplayer_mockup.png" alt="RU Player App Interface Mockup" class="app-mockup">
-                </div>
-            </div>
+  <main>
+  <div class="hero-wrap">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <section class="container hero">
+      <div>
+        <div class="pill"><span class="dot"></span>100% Offline &middot; Ad-Free &middot; Android 7.0+</div>
+        <h1>The fast, quiet<br /><span class="grad">file manager</span><br />for Android.</h1>
+        <p class="lead">
+          Browse folders, preview photos, play fullscreen videos, read PDFs, inspect ZIP &amp; APK files,
+          and clear wasted storage — with zero ads, zero tracking, and zero internet access.
+        </p>
+        <div class="cta-group">
+          <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.ruapps.smartfilemanager" target="_blank" rel="noopener noreferrer">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L3.7 2.2l-.1.1z"/>
+              <path fill="#34A853" d="M16.1 15.6l-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1-.1z"/>
+              <path fill="#FBBC05" d="M16.2 15.5l-3.2-3.2-9.4 9.4c.3.4.9.4 1.6 0l11-6.2z"/>
+              <path fill="#EA4335" d="M16.2 8.5l-11-6.2c-.7-.4-1.3-.4-1.6 0l9.4 9.4 3.2-3.2z"/>
+            </svg>
+            <span class="txt">
+              <span class="sm">Get it on</span>
+              <span class="lg">Google Play</span>
+            </span>
+          </a>
+          <a class="btn-outline" href="#screens">See real screens &rarr;</a>
         </div>
+        <div class="trust-row">
+          <span><span class="check">&#10003;</span> No Internet Permission</span>
+          <span><span class="check">&#10003;</span> No Data Collected</span>
+          <span><span class="check">&#10003;</span> Free Forever</span>
+        </div>
+      </div>
+
+      <div class="phone-stage">
+        <div class="phone-frame">
+          <div class="phone-viewport">
+            <div class="phone-camera" aria-hidden="true"></div>
+            <img src="assets/screen-home.jpg" alt="File Manager Home Dashboard screenshot" class="active" data-screen="home" width="585" height="1280" />
+            <img src="assets/screen-files.jpg" alt="File Manager Folder Browser screenshot" data-screen="files" width="585" height="1280" />
+            <img src="assets/screen-photo.jpg" alt="File Manager Built-in Photo Viewer screenshot" data-screen="photo" width="585" height="1280" />
+          </div>
+        </div>
+        <div class="screen-tabs" role="tablist" aria-label="App screen preview">
+          <button class="screen-tab active" type="button" role="tab" aria-selected="true" data-target="home">Dashboard</button>
+          <button class="screen-tab" type="button" role="tab" aria-selected="false" data-target="files">Explorer</button>
+          <button class="screen-tab" type="button" role="tab" aria-selected="false" data-target="photo">Photo Viewer</button>
+        </div>
+      </div>
     </section>
+  </div>
 
-    <!-- Features Section -->
-    <section id="features" class="features">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Built for Performance. Styled for Elegance.</h2>
-                <p class="section-subtitle">Discover a player that blends advanced media decoding with intuitive UI customizability.</p>
-            </div>
-            
-            <div class="features-grid">
-                <!-- Card 1 -->
-                <div class="feature-card">
-                    <div class="icon-wrapper bg-indigo">
-                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M23 7l-7 5 7 5V7zM1 5h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H1a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-card-title">Hardware Acceleration</h3>
-                    <p class="feature-card-desc">Decodes high-bitrate 4K videos smoothly using your CPU & GPU resources (DXVA/D3D11VA), reducing frame drops and system lag.</p>
-                </div>
+  <div class="stats-strip">
+    <div class="container stats-grid">
+      <div class="stat"><strong>0</strong><span>Ads &amp; Trackers</span></div>
+      <div class="stat"><strong>7+</strong><span>Built-in Viewers</span></div>
+      <div class="stat"><strong>100%</strong><span>Offline &amp; Local</span></div>
+      <div class="stat"><strong>API 24–36</strong><span>Android 7.0 to 16</span></div>
+    </div>
+  </div>
 
-                <!-- Card 2 -->
-                <div class="feature-card">
-                    <div class="icon-wrapper bg-blue">
-                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M9 18V5l12-2v13M9 9h12M9 15c0 1.66-1.34 3-3 3s-3-1.34-3-3 1.34-3 3-3 3 1.34 3 3zm12-2c0 1.66-1.34 3-3 3s-3-1.34-3-3 1.34-3 3-3 3 1.34 3 3z"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-card-title">Unified Media Player</h3>
-                    <p class="feature-card-desc">Seamless support for both video and audio. Playing audio files opens a premium dark layout showing album/music info with direct controls.</p>
-                </div>
+  <section id="features" class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Capabilities</div>
+        <h2>One calm app replacing six noisy ones.</h2>
+        <p>Every everyday file tool built natively in Kotlin &amp; Jetpack Compose for instant speed.</p>
+      </div>
 
-                <!-- Card 3 -->
-                <div class="feature-card">
-                    <div class="icon-wrapper bg-cyan">
-                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM12 7v6M9 10h6"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-card-title">Context track Controls</h3>
-                    <p class="feature-card-desc">Right-click anywhere on the media to select multiple audio tracks, subtitle feeds, adjust aspect ratios, or tweak speed in real-time.</p>
-                </div>
+      <div class="bento">
+        <article class="b-card wide dark reveal">
+          <div class="b-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <h3>Built-in Media Players</h3>
+          <p>Stop switching apps just to preview a file. Watch videos in true immersive fullscreen with rotation support and proper aspect ratio, listen to audio with seek controls, and swipe or pinch-zoom high-res photos.</p>
+          <div class="format-tags">
+            <span>MP4</span><span>MKV</span><span>WebM</span><span>MP3</span><span>FLAC</span><span>WAV</span><span>JPG</span><span>PNG</span><span>WebP</span>
+          </div>
+        </article>
 
-                <!-- Card 4 -->
-                <div class="feature-card">
-                    <div class="icon-wrapper bg-violet">
-                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-card-title">Auto Update Dialogs</h3>
-                    <p class="feature-card-desc">Features an built-in asynchronous updater. When updates are published, the app shows a borderless popup overlay to download and install silently.</p>
-                </div>
+        <article class="b-card wide reveal">
+          <div class="b-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M12 3a9 9 0 0 1 9 9h-9z"/></svg>
+          </div>
+          <h3>Storage Analyzer &amp; Cleaner</h3>
+          <p>See exactly what's filling your phone with a clean segmented breakdown bar. Scan and safely remove large files (50 MB+) and empty folders in seconds — with confirmation dialogs so nothing is deleted by mistake.</p>
+          <div class="format-tags">
+            <span>Breakdown Bar</span><span>Large Files</span><span>Empty Folders</span>
+          </div>
+        </article>
 
-                <!-- Card 5 -->
-                <div class="feature-card">
-                    <div class="icon-wrapper bg-purple">
-                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
-                            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
-                            <line x1="6" y1="6" x2="6.01" y2="6"/>
-                            <line x1="6" y1="18" x2="6.01" y2="18"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-card-title">Windows Integration</h3>
-                    <p class="feature-card-desc">Durable file association system that lets you double-click any `.mp4`, `.mkv`, or `.mp3` file to launch RU Player instantly as your default player.</p>
-                </div>
+        <article class="b-card reveal">
+          <div class="b-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          </div>
+          <h3>Complete Explorer</h3>
+          <p>Breadcrumbs, List &amp; Grid views, recursive search, sort, hidden files toggle, multi-select, Copy/Move/Paste, Rename &amp; Share.</p>
+        </article>
 
-                <!-- Card 6 -->
-                <div class="feature-card">
-                    <div class="icon-wrapper bg-pink">
-                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
-                            <polyline points="2 17 12 22 22 17"/>
-                            <polyline points="2 12 12 17 22 12"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-card-title">Video Color Filters</h3>
-                    <p class="feature-card-desc">Fine-tune video quality using built-in filters. Real-time adjust sliders are available to configure contrast, brightness, saturation, and hue.</p>
-                </div>
-            </div>
+        <article class="b-card reveal">
+          <div class="b-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <h3>PDF &amp; Code Reader</h3>
+          <p>Smooth pinch-to-zoom PDF pages with swipe navigation, plus a fast monospace viewer for logs, JSON, XML, Markdown &amp; source code.</p>
+        </article>
+
+        <article class="b-card reveal">
+          <div class="b-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><rect x="1" y="3" width="22" height="5" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+          </div>
+          <h3>ZIP &amp; APK Inspector</h3>
+          <p>Preview ZIP contents and extract safely with Zip Slip &amp; Zip Bomb limits. Inspect APK icon, version &amp; SDK before installing.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens" class="section gallery-section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Inside the App</div>
+        <h2>Crafted for clarity, zero clutter.</h2>
+        <p>Real unedited screenshots from File Manager: Files &amp; Cleaner on Android.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="shot-card reveal">
+          <div class="shot-img-wrap">
+            <img src="assets/screen-home.jpg" alt="Storage Dashboard & Cleaner screen" loading="lazy" width="585" height="1280" />
+          </div>
+          <figcaption class="shot-meta">
+            <span class="tag">Dashboard</span>
+            <h3>Storage Overview &amp; Cleaner</h3>
+            <p>Instant category breakdown with quick access to large files &amp; empty folders.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card reveal">
+          <div class="shot-img-wrap">
+            <img src="assets/screen-files.jpg" alt="Internal Storage Folder Browser screen" loading="lazy" width="585" height="1280" />
+          </div>
+          <figcaption class="shot-meta">
+            <span class="tag">Explorer</span>
+            <h3>Fast Folder Navigation</h3>
+            <p>Breadcrumbs, recursive search, sort controls, List/Grid toggle &amp; batch actions.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card reveal">
+          <div class="shot-img-wrap">
+            <img src="assets/screen-photo.jpg" alt="Built-in Photo Viewer screen" loading="lazy" width="585" height="1280" />
+          </div>
+          <figcaption class="shot-meta">
+            <span class="tag">Media Viewer</span>
+            <h3>Pinch &amp; Swipe Photo Viewer</h3>
+            <p>Auto-hiding controls, EXIF rotation &amp; instant share without leaving the app.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card landscape reveal">
+          <div class="shot-img-wrap">
+            <img src="assets/screen-video.jpg" alt="Fullscreen Video Player screen" loading="lazy" width="1200" height="548" />
+          </div>
+          <figcaption class="shot-meta">
+            <span class="tag">Video Player</span>
+            <h3>Immersive Fullscreen Video</h3>
+            <p>True edge-to-edge landscape playback with safe cutout handling, 10-second seek controls, rotation persistence, and auto-hiding overlay.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy" class="dark-band">
+    <div class="container sec-grid">
+      <div class="reveal">
+        <div class="eyebrow">Privacy &amp; Security</div>
+        <h2>Your files never leave your phone.</h2>
+        <p>Most free file managers monetize your data. We don't even ask for Internet permission — privacy is enforced at the Android OS level.</p>
+        <div class="manifest-pill">
+          <span class="ok">&#9679;</span>
+          <span>android.permission.INTERNET &rarr; NOT DECLARED</span>
         </div>
-    </section>
-
-    <!-- Interface section (Interactive demonstration) -->
-    <section id="interface" class="interface">
-        <div class="container">
-            <div class="split-layout">
-                <div class="layout-visual">
-                    <div class="app-window-frame">
-                        <div class="frame-header">
-                            <span class="frame-logo-title">
-                                <img src="assets/app_icon.png" class="frame-icon-img" alt="">
-                                <span class="frame-title">RU Player - Playing Media</span>
-                            </span>
-                            <div class="frame-controls">
-                                <span class="win-btn min">&#8211;</span>
-                                <span class="win-btn max">&#9633;</span>
-                                <span class="win-btn close">&#215;</span>
-                            </div>
-                        </div>
-                        <div class="frame-body">
-                            <div class="player-view">
-                                <div class="audio-only-view" id="audioOnlyView">
-                                    <div class="audio-note">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2">
-                                            <path d="M9 18V5l12-2v13M9 9h12M9 15c0 1.66-1.34 3-3 3s-3-1.34-3-3 1.34-3 3-3 3 1.34 3 3zm12-2c0 1.66-1.34 3-3 3s-3-1.34-3-3 1.34-3 3-3 3 1.34 3 3z"/>
-                                        </svg>
-                                    </div>
-                                    <span class="audio-title">Lofi_Beats_2026.mp3</span>
-                                    <span class="audio-mode">Audio Playback Mode</span>
-                                </div>
-                                <div class="video-overlay-view" id="videoOnlyView">
-                                    <div class="video-play-btn">
-                                        <svg viewBox="0 0 24 24" fill="currentColor">
-                                            <path d="M8 5v14l11-7z"/>
-                                        </svg>
-                                    </div>
-                                </div>
-                                <div class="update-popup-mock" id="updateMock">
-                                    <div class="popup-box">
-                                        <span class="popup-title">New Update Available!</span>
-                                        <span class="popup-subtitle">Version 1.0.1 (Current: 1.0.0)</span>
-                                        <div class="popup-bar">
-                                            <div class="progress-fill"></div>
-                                        </div>
-                                        <div class="popup-actions">
-                                            <button class="popup-btn flat" onclick="togglePopup(false)">Later</button>
-                                            <button class="popup-btn accent" onclick="startDownload()">Update Now</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="layout-content">
-                    <h2 class="section-title">See It in Action</h2>
-                    <p class="section-desc">Interactive features react to your media type instantly. Toggle the buttons below to preview how the user interface adjusts itself.</p>
-                    
-                    <div class="toggle-panel">
-                        <button class="toggle-btn active" id="btnShowVideo" onclick="switchView('video')">
-                            Video Playback
-                        </button>
-                        <button class="toggle-btn" id="btnShowAudio" onclick="switchView('audio')">
-                            Audio Playback
-                        </button>
-                        <button class="toggle-btn" id="btnShowUpdate" onclick="switchView('update')">
-                            Auto Update Popup
-                        </button>
-                    </div>
-
-                    <div class="details-box">
-                        <div class="details-item active" id="details-video">
-                            <h4>Video Player</h4>
-                            <p>Plays 4K Ultra HD files smoothly using native VLC hardware rendering. Custom right-click options allow selecting subtitles, tracks, and adjusting ratios.</p>
-                        </div>
-                        <div class="details-item" id="details-audio">
-                            <h4>Audio Overlay Mode</h4>
-                            <p>Hides the black screen completely, replacing it with an active media details grid, keeping controls accessible while providing clean visual feedback.</p>
-                        </div>
-                        <div class="details-item" id="details-update">
-                            <h4>Airspace-Free Update Dialogs</h4>
-                            <p>Launches a borderless modal updater that completely bypasses Windows airspace click interception issues. User can cancel, download, and install silently.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div>
+          <a class="btn-outline" style="background:transparent;color:#fff;border-color:#2d3a54;" href="privacy-policy.html">Read full Privacy Policy &rarr;</a>
         </div>
-    </section>
-
-    <!-- Download Section -->
-    <section id="download" class="download-section">
-        <div class="container">
-            <div class="download-card">
-                <div class="download-card-glow"></div>
-                <h2 class="download-title">Get RU Player Today</h2>
-                <p class="download-desc">Start experiencing modern, distraction-free media playback on Windows. It is completely free, open-source, and does not require complex setup configurations.</p>
-                <div class="download-btns">
-                    <a href="../RU Player Setup.exe" class="btn btn-primary download-link" download>
-                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
-                        </svg>
-                        Download for Windows (x64)
-                    </a>
-                </div>
-                <div class="download-details">
-                    <span>File size: ~128 MB</span>
-                    <span class="separator">•</span>
-                    <span>OS: Windows 10 / 11 (64-bit)</span>
-                    <span class="separator">•</span>
-                    <span>Version: 1.0.0</span>
-                </div>
-            </div>
+      </div>
+      <div class="sec-list">
+        <div class="sec-item reveal">
+          <div class="sec-dot">&#10003;</div>
+          <div><strong>Zero Internet Permission</strong><span>No servers, no cloud uploads, no analytics SDKs, no ad networks.</span></div>
         </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-wrap">
-                <div class="footer-brand">
-                    <img src="assets/app_icon.png" alt="RU Player Logo" class="footer-logo">
-                    <span>RU Player</span>
-                </div>
-                <div class="footer-links" style="display: flex; gap: 15px;">
-                    <a href="terms.html" style="font-size: 0.85rem; color: var(--text-muted);">Terms &amp; Conditions</a>
-                    <a href="privacy.html" style="font-size: 0.85rem; color: var(--text-muted);">Privacy Policy</a>
-                </div>
-                <p class="footer-copy">&copy; 2026 RUHI Applications. Developed with C#, WPF, and LibVLCSharp.</p>
-            </div>
+        <div class="sec-item reveal">
+          <div class="sec-dot">&#10003;</div>
+          <div><strong>Zip Slip &amp; Zip Bomb Protection</strong><span>Canonical path validation, 5,000-entry limit &amp; 2 GB safe extraction cap.</span></div>
         </div>
-    </footer>
+        <div class="sec-item reveal">
+          <div class="sec-dot">&#10003;</div>
+          <div><strong>Strict FileProvider Sharing</strong><span>Temporary read-only URI grants only when you choose to share or upload.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!-- Interactive script -->
-    <script>
-        function switchView(viewName) {
-            // Remove active state from all buttons
-            document.getElementById('btnShowVideo').classList.remove('active');
-            document.getElementById('btnShowAudio').classList.remove('active');
-            document.getElementById('btnShowUpdate').classList.remove('active');
+  <section id="faq" class="section">
+    <div class="container faq-wrap">
+      <div class="sec-head reveal" style="text-align:center;margin:0 auto 36px;">
+        <div class="eyebrow">FAQ</div>
+        <h2>Common questions</h2>
+      </div>
+      <details class="faq-item" open>
+        <summary>Does File Manager: Files &amp; Cleaner work offline?</summary>
+        <p>Yes. The app does not declare the INTERNET permission and works 100% offline with zero data collection.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I upload files from Chrome or WhatsApp using this app?</summary>
+        <p>Yes. It supports Android's standard <code>GET_CONTENT</code> picker so you can select and attach any local file directly from browsers and messaging apps.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I open ZIP, PDF, videos, and APKs inside the app?</summary>
+        <p>Yes. All seven viewers/players are built right into the app — photos, audio, fullscreen video, PDFs, text/code, ZIP archives, and APK details.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Are there any ads or trackers?</summary>
+        <p>No. The app is completely free of ads, trackers, and in-app purchase popups.</p>
+      </details>
+    </div>
+  </section>
 
-            // Remove active state from details
-            document.getElementById('details-video').classList.remove('active');
-            document.getElementById('details-audio').classList.remove('active');
-            document.getElementById('details-update').classList.remove('active');
+  <div class="container">
+    <div class="final-cta reveal">
+      <img src="icon.png" alt="File Manager original icon" width="70" height="70" />
+      <h2>Take back control of your storage.</h2>
+      <p>Clean, fast, private file management for Android — ready to download on Google Play.</p>
+      <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.ruapps.smartfilemanager" target="_blank" rel="noopener noreferrer">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L3.7 2.2l-.1.1z"/>
+          <path fill="#34A853" d="M16.1 15.6l-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1-.1z"/>
+          <path fill="#FBBC05" d="M16.2 15.5l-3.2-3.2-9.4 9.4c.3.4.9.4 1.6 0l11-6.2z"/>
+          <path fill="#EA4335" d="M16.2 8.5l-11-6.2c-.7-.4-1.3-.4-1.6 0l9.4 9.4 3.2-3.2z"/>
+        </svg>
+        <span class="txt">
+          <span class="sm">Get it on</span>
+          <span class="lg">Google Play</span>
+        </span>
+      </a>
+    </div>
+  </div>
+  </main>
 
-            // Hide/Show elements in mockup
-            const audioView = document.getElementById('audioOnlyView');
-            const videoView = document.getElementById('videoOnlyView');
-            const updateMock = document.getElementById('updateMock');
+  <footer>
+    <div class="container footer-grid">
+      <span>&copy; 2026 Ruhi Applications &nbsp;&middot;&nbsp; <code>com.ruapps.smartfilemanager</code></span>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </nav>
+    </div>
+  </footer>
 
-            audioView.style.display = 'none';
-            videoView.style.display = 'none';
-            updateMock.style.display = 'none';
+  <script>
+    // Interactive real-screenshot phone tabs
+    const tabs = document.querySelectorAll('.screen-tab');
+    const imgs = document.querySelectorAll('.phone-viewport img[data-screen]');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.target;
+        tabs.forEach(t => {
+          const active = t === tab;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        imgs.forEach(img => {
+          img.classList.toggle('active', img.dataset.screen === target);
+        });
+      });
+    });
 
-            if (viewName === 'video') {
-                document.getElementById('btnShowVideo').classList.add('active');
-                document.getElementById('details-video').classList.add('active');
-                videoView.style.display = 'flex';
-            } else if (viewName === 'audio') {
-                document.getElementById('btnShowAudio').classList.add('active');
-                document.getElementById('details-audio').classList.add('active');
-                audioView.style.display = 'flex';
-            } else if (viewName === 'update') {
-                document.getElementById('btnShowUpdate').classList.add('active');
-                document.getElementById('details-update').classList.add('active');
-                videoView.style.display = 'flex';
-                updateMock.style.display = 'flex';
-            }
-        }
+    // Mobile nav drawer
+    const menuBtn = document.getElementById('menuToggle');
+    const drawer = document.getElementById('mobileDrawer');
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener('click', () => {
+        const open = drawer.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+      drawer.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          drawer.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
 
-        function togglePopup(show) {
-            document.getElementById('updateMock').style.display = show ? 'flex' : 'none';
-        }
-
-        function startDownload() {
-            const fill = document.querySelector('.progress-fill');
-            fill.style.width = '0%';
-            
-            let progress = 0;
-            const interval = setInterval(() => {
-                progress += 5;
-                fill.style.width = progress + '%';
-                if (progress >= 100) {
-                    clearInterval(interval);
-                    setTimeout(() => {
-                        alert("Update downloaded and launched! Player shutting down.");
-                        switchView('video');
-                        fill.style.width = '0%';
-                    }, 400);
-                }
-            }, 100);
-        }
-    </script>
+    // Subtle scroll-reveal
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach(el => obs.observe(el));
+    } else {
+      reveals.forEach(el => el.classList.add('visible'));
+    }
+  </script>
 </body>
 </html>

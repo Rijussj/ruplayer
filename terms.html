@@ -1,83 +1,230 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terms &amp; Conditions - RU Player</title>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Stylesheet -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms &amp; Conditions — File Manager: Files &amp; Cleaner</title>
+  <meta name="description" content="Terms and Conditions governing the use of File Manager: Files &amp; Cleaner (com.ruapps.smartfilemanager) developed by Ruhi Applications." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="canonical" href="https://filemanager.ruhiapps.in/terms.html" />
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="File Manager: Files &amp; Cleaner" />
+  <meta property="og:url" content="https://filemanager.ruhiapps.in/terms.html" />
+  <meta property="og:title" content="Terms &amp; Conditions — File Manager: Files &amp; Cleaner" />
+  <meta property="og:description" content="Terms and Conditions for File Manager: Files &amp; Cleaner by Ruhi Applications." />
+  <meta property="og:image" content="https://filemanager.ruhiapps.in/icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f5f7fb;
+      --ink: #0a0e1a;
+      --ink-2: #3e4659;
+      --muted: #68738a;
+      --line: #e4e9f2;
+      --blue: #0062f5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-soft);
+      color: var(--ink);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 840px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(228, 233, 242, 0.85);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav { height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 1.02rem; letter-spacing: -0.025em; }
+    .brand img { width: 34px; height: 34px; object-fit: contain; }
+    .back {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .back:hover { border-color: var(--ink); color: var(--blue); }
+
+    article {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 44px 48px;
+      margin: 36px 0 48px;
+      box-shadow: 0 12px 36px rgba(10, 14, 26, 0.04);
+    }
+
+    .eyebrow { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.12; margin-bottom: 8px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 26px; }
+    h2 { font-size: 1.12rem; font-weight: 700; letter-spacing: -0.015em; margin: 28px 0 10px; color: var(--ink); }
+    p, li { font-size: 0.95rem; color: var(--ink-2); }
+    p { margin-bottom: 12px; }
+    ul { padding-left: 20px; margin-bottom: 12px; }
+    li { margin-bottom: 8px; }
+    strong { color: var(--ink); font-weight: 600; }
+    a.inline-link { color: var(--blue); text-decoration: none; font-weight: 600; }
+    a.inline-link:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      background: #edf1f8;
+      color: var(--ink);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .contact-box { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin-top: 12px; }
+    .contact-box p { margin-bottom: 6px; }
+    .contact-box p:last-child { margin-bottom: 0; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 0.87rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    footer a { color: var(--ink-2); text-decoration: none; font-weight: 500; }
+    footer a:hover { color: var(--blue); }
+
+    @media (max-width: 600px) {
+      article { padding: 28px 22px; margin: 24px 0 36px; border-radius: 20px; }
+    }
+  </style>
 </head>
 <body>
-    <!-- Navbar -->
-    <header class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <a href="index.html" style="display: flex; align-items: center;">
-                    <img src="assets/app_icon.png" alt="RU Player Logo" class="logo-img">
-                    <span class="logo-text">RU <span class="accent-text">Player</span></span>
-                </a>
-            </div>
-            <nav class="nav-links">
-                <a href="index.html">Back to Home</a>
-                <a href="../RU Player Setup.exe" class="btn btn-secondary" download>Download Now</a>
-            </nav>
-        </div>
-    </header>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html">
+        <img src="icon.png" alt="File Manager icon" width="34" height="34" />
+        <span>File Manager</span>
+      </a>
+      <a class="back" href="index.html">&larr; Back to Home</a>
+    </div>
+  </header>
 
-    <!-- Document Section -->
-    <main class="doc-page">
-        <div class="doc-container">
-            <div class="doc-card">
-                <h1 class="doc-title">Terms &amp; Conditions</h1>
-                <p class="doc-subtitle">Last updated: June 18, 2026</p>
-                
-                <div class="doc-content">
-                    <p>Welcome to RU Player! By downloading, installing, or using this application, you agree to comply with and be bound by the following terms and conditions. Please read them carefully.</p>
-                    
-                    <h3>1. Acceptance of Terms</h3>
-                    <p>By accessing and using RU Player, you accept and agree to be bound by the terms of this agreement. If you do not agree to abide by these terms, please do not download, install, or use the software.</p>
-                    
-                    <h3>2. Software License</h3>
-                    <p>RU Player is a free desktop media player developed in C# utilizing the WPF framework and the LibVLCSharp wrapper. We grant you a personal, non-exclusive, non-transferable, and royalty-free license to use the application on compatible Windows devices for personal or commercial media playback.</p>
-                    
-                    <h3>3. Open Source Components</h3>
-                    <p>This software incorporates components of the **VLC media player** (specifically the LibVLC core library) governed by the GNU Lesser General Public License (LGPL) or other open-source licenses. Your use of those libraries is subject to their respective terms. We make no proprietary claims over LibVLC or the VideoLAN project's codebases.</p>
-                    
-                    <h3>4. Auto-Update Functionality</h3>
-                    <p>RU Player contains an built-in update check system. On startup, the application queries an external API endpoint to verify version details. If an update is available, you will be prompted to download the installer setup. Downloading and running the updater will replace player files on your device.</p>
-                    
-                    <h3>5. Limitations of Liability</h3>
-                    <p>RU Player is provided "as is" without warranty of any kind, either express or implied, including but not limited to the implied warranties of merchantability and fitness for a particular purpose. In no event shall the developers be liable for any direct, indirect, incidental, special, or consequential damages arising out of the use or inability to use the software.</p>
+  <main class="wrap">
+    <article>
+      <div class="eyebrow">Legal Agreement</div>
+      <h1>Terms &amp; Conditions</h1>
+      <p class="meta">Effective date: December 15, 2026 &nbsp;&middot;&nbsp; App: File Manager: Files &amp; Cleaner</p>
 
-                    <h3>6. Changes to Terms</h3>
-                    <p>We reserve the right to modify these terms and conditions at any time. Any changes will be published directly on this page. Your continued use of the application after changes are made constitutes your acceptance of the updated terms.</p>
+      <p>
+        By downloading, installing, or using <strong>File Manager: Files &amp; Cleaner</strong>
+        (package <code>com.ruapps.smartfilemanager</code>), developed by <strong>Ruhi Applications</strong>,
+        you agree to be bound by these Terms &amp; Conditions. If you do not agree, please discontinue
+        use and uninstall the application.
+      </p>
 
-                    <h3>7. Contact Us</h3>
-                    <p>If you have any questions or concerns regarding these Terms &amp; Conditions, please feel free to reach out to us at <a href="mailto:srzapps@gmail.com" style="color: var(--accent);">srzapps@gmail.com</a> or <a href="mailto:Support@myruhi.in" style="color: var(--accent);">Support@myruhi.in</a>.</p>
-                </div>
-            </div>
-        </div>
-    </main>
+      <h2>1. License to Use</h2>
+      <p>
+        Ruhi Applications grants you a limited, non-exclusive, non-transferable, revocable license to install
+        and use the application for personal, lawful purposes on compatible Android devices.
+      </p>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-wrap">
-                <div class="footer-brand">
-                    <img src="assets/app_icon.png" alt="RU Player Logo" class="footer-logo">
-                    <span>RU Player</span>
-                </div>
-                <div class="footer-links" style="display: flex; gap: 15px;">
-                    <a href="terms.html" style="font-size: 0.85rem; color: var(--text-primary); font-weight: 500;">Terms &amp; Conditions</a>
-                    <a href="privacy.html" style="font-size: 0.85rem; color: var(--text-muted);">Privacy Policy</a>
-                </div>
-                <p class="footer-copy">&copy; 2026 RUHI Applications. All rights reserved.</p>
-            </div>
-        </div>
+      <h2>2. User Responsibility for Files</h2>
+      <p>
+        The application provides local tools to browse, copy, move, rename, compress, extract,
+        and permanently delete files and folders. You are solely responsible for backing up important
+        data before performing destructive actions such as deleting files or running the Storage Cleaner.
+        Deleted files cannot be recovered by the app.
+      </p>
+
+      <h2>3. APK Installation</h2>
+      <p>
+        The built-in APK Info Viewer allows you to inspect and optionally launch Android's package
+        installer for local APK files. Ruhi Applications does not supply, endorse, or verify third-party APK files,
+        and you install any external package strictly at your own risk.
+      </p>
+
+      <h2>4. Acceptable Use</h2>
+      <p>You agree not to:</p>
+      <ul>
+        <li>Reverse engineer, decompile, or modify the application except as permitted by applicable law.</li>
+        <li>Redistribute, resell, or misrepresent the application as your own work.</li>
+        <li>Use the application for any unlawful activity or to infringe third-party rights.</li>
+      </ul>
+
+      <h2>5. Intellectual Property</h2>
+      <p>
+        All rights, title, and interest in the application — including its design, source code,
+        branding, and original artwork — remain the property of <strong>Ruhi Applications</strong>.
+      </p>
+
+      <h2>6. Disclaimer of Warranties</h2>
+      <p>
+        The application is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong>
+        basis without warranties of any kind, express or implied, including merchantability, fitness
+        for a particular purpose, or uninterrupted, error-free operation.
+      </p>
+
+      <h2>7. Limitation of Liability</h2>
+      <p>
+        To the maximum extent permitted by applicable law, Ruhi Applications shall not be liable for any direct,
+        indirect, incidental, special, or consequential damages — including data loss or device issues —
+        arising from your use of or inability to use the application.
+      </p>
+
+      <h2>8. Privacy</h2>
+      <p>
+        Your use of the application is also governed by our
+        <a class="inline-link" href="privacy-policy.html">Privacy Policy</a>.
+        The app operates 100% offline with zero data collection.
+      </p>
+
+      <h2>9. Changes to These Terms</h2>
+      <p>
+        We may update these Terms &amp; Conditions from time to time. Updated terms will be posted on
+        this page with a revised effective date.
+      </p>
+
+      <h2>10. Contact</h2>
+      <div class="contact-box">
+        <p><strong>Developer:</strong> Ruhi Applications</p>
+        <p><strong>Application:</strong> File Manager: Files &amp; Cleaner (<code>com.ruapps.smartfilemanager</code>)</p>
+        <p><strong>Email:</strong> <a class="inline-link" href="mailto:myjawla@gmail.com">myjawla@gmail.com</a></p>
+      </div>
+    </article>
+
+    <footer>
+      <span>&copy; 2026 Ruhi Applications &nbsp;&middot;&nbsp; <code>com.ruapps.smartfilemanager</code></span>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+      </nav>
     </footer>
+  </main>
 </body>
 </html>
